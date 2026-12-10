@@ -1185,7 +1185,7 @@ function renderProducts(){
   const cats=['All',...new Set(S.products.map(p=>p.category))];
   if(!cats.includes(S.pCat)) S.pCat='All';
   $('#pChips').innerHTML = cats.map(c=>`<button class="chip${c===S.pCat?' on':''}" data-cat="${esc(c)}">${c==='All'?t('all'):esc(c)} <span class="num">(${c==='All'?S.products.length:S.products.filter(p=>p.category===c).length})</span></button>`).join('');
-  $('#catList').innerHTML = [...new Set(['Whisky','Wine','Champagne','Vodka','Gin','Rum','Tequila','Cognac',...S.products.map(p=>p.category)])].map(c=>`<option value="${esc(c)}">`).join('');
+  $('#catList').innerHTML = [...new Set(['Beer','Vodka','Whisky','Arak','Gin','Ready to Drink','Rum','Tequila','Cognac & Brandy','Liqueur','Red Wine','White Wine','Rose Wine','Champagne & Sparkling','Extras',...S.products.map(p=>p.category)])].map(c=>`<option value="${esc(c)}">`).join('');
   const q=$('#pSearch').value.trim().toLowerCase();
   const list=S.products.filter(p=>(S.pCat==='All'||p.category===S.pCat)&&(!q||[p.name,p.extra?.name_ar,p.category,p.origin,p.tag].some(x=>String(x||'').toLowerCase().includes(q))));
   $('#pGrid').innerHTML = list.map((p,i)=>`<article class="card rv" style="--d:${i%8}">
